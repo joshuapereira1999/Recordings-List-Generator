@@ -1,0 +1,31 @@
+# CSS selectors to extract language items. Provide one or more selectors per type.
+selectors:
+  lexical_keywords:
+    - "section.lexical-summary .keywords li"
+    - "div.keywords span.keyword"
+  lexical_examples:
+    - "section.lexical-summary .examples li"
+    - "div.examples p.example"
+  narrative_texts:
+    - "article.narrative p"
+    - "div.narrative p"
+  language_presentations:
+    - "section.presentation .content *"
+    - "div.language-presentation *"
+
+# Text normalization applied before deduping and hashing
+text_normalization:
+  lowercase: true
+  strip_punctuation: true
+  collapse_whitespace: true
+
+# Optional: restrict scanning to these file patterns (glob, relative to source)
+include_patterns:
+  - "**/*.html"
+  - "**/*.htm"
+
+# Optional: exclude paths (glob) relative to source
+exclude_patterns:
+  - "**/node_modules/**"
+  - "**/.git/**"
+
